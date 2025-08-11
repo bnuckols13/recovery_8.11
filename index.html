@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Journey - Teen ED Recovery Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Calming, therapeutic color palette */
+            --primary-teal: #14b8a6;
+            --primary-purple: #8b5cf6;
+            --primary-rose: #f43f5e;
+            --primary-blue: #3b82f6;
+            --primary-amber: #f59e0b;
+            
+            --soft-teal: #f0fdfa;
+            --soft-purple: #faf5ff;
+            --soft-rose: #fff1f2;
+            --soft-blue: #eff6ff;
+            --soft-amber: #fffbeb;
+            
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0fdfa 0%, #faf5ff 50%, #fff1f2 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Phase Navigation */
+        .phase-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .phase-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .phase-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .phase-btn.active {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .phase-btn.active.grounding {
+            background: linear-gradient(135deg, var(--primary-teal), #0891b2);
+            color: white;
+        }
+
+        .phase-btn.active.checkin {
+            background: linear-gradient(135deg, var(--primary-purple), #7c3aed);
+            color: white;
+        }
+
+        .phase-btn.active.learning {
+            background: linear-gradient(135deg, var(--primary-blue), #2563eb);
+            color: white;
+        }
+
+        .phase-btn.active.practice {
+            background: linear-gradient(135deg, var(--primary-amber), #ea580c);
+            color: white;
+        }
+
+        .phase-btn.active.integration {
+            background: linear-gradient(135deg, var(--primary-rose), #e11d48);
+            color: white;
+        }
+
+        .phase-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .phase-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .phase-time {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Timer */
+        .timer-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timer-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .timer-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .timer-btn.start {
+            background: var(--primary-teal);
+            color: white;
+        }
+
+        .timer-btn.pause {
+            background: var(--primary-amber);
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background: var(--border-light);
+            color: var(--text-primary);
+        }
+
+        .timer-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Content Sections */
+        .content-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Grounding Exercise */
+        .grounding-box {
+            background: linear-gradient(135deg, var(--soft-teal), var(--soft-blue));
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grounding-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--radius-md);
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .grounding-step:nth-child(1) { animation-delay: 0.1s; }
+        .grounding-step:nth-child(2) { animation-delay: 0.2s; }
+        .grounding-step:nth-child(3) { animation-delay: 0.3s; }
+        .grounding-step:nth-child(4) { animation-delay: 0.4s; }
+        .grounding-step:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-number {
+            background: var(--primary-teal);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Check-in Categories */
+        .checkin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkin-card {
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkin-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .checkin-card.energy {
+            background: var(--soft-amber);
+            border-color: #fbbf24;
+        }
+
+        .checkin-card.identity {
+            background: var(--soft-purple);
+            border-color: #a78bfa;
+        }
+
+        .checkin-card.space {
+            background: var(--soft-blue);
+            border-color: #60a5fa;
+        }
+
+        .checkin-card.hopes {
+            background: var(--soft-rose);
+            border-color: #f87171;
+        }
+
+        .checkin-card.expanded {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .checkin-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .checkin-questions {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .checkin-questions.show {
+            display: block;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Learning Tabs */
+        .learning-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .learning-tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .learning-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .learning-tab.active {
+            color: var(--primary-purple);
+        }
+
+        .learning-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-purple);
+        }
+
+        .learning-content {
+            padding: 1.5rem;
+            background: var(--soft-purple);
+            border-radius: var(--radius-lg);
+            min-height: 300px;
+        }
+
+        .concept-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-purple);
+        }
+
+        .concept-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .concept-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .concept-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .concept-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-teal);
+            font-weight: bold;
+        }
+
+        /* Scenario Practice */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, white, var(--soft-blue));
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .scenario-card.selected {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.02);
+        }
+
+        .scenario-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .scenario-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Reflection Areas */
+        .reflection-area {
+            background: var(--soft-blue);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-top: 1.5rem;
+        }
+
+        .reflection-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .reflection-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-md);
+            resize: vertical;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .reflection-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* Integration Circle */
+        .integration-prompts {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .integration-prompt {
+            background: linear-gradient(135deg, var(--soft-rose), var(--soft-purple));
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .integration-prompt:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .prompt-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        /* Action Button */
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-blue));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            height: 6px;
+            background: var(--border-light);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-teal), var(--primary-purple));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .phase-nav {
+                flex-direction: column;
+            }
+
+            .phase-btn {
+                flex-direction: row;
+                justify-content: flex-start;
+            }
+
+            .timer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .checkin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .learning-tabs {
+                flex-wrap: wrap;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden by default */
+        .hidden {
+            display: none;
+        }
+
+        /* Breathing animation */
+        @keyframes breathe {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .breathing {
+            animation: breathe 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="header-title">🌱 Identity Journey</h1>
+            <p class="header-subtitle">Who Am I Beyond This? - Teen ED Recovery Group Companion</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 20%"></div>
+        </div>
+
+        <!-- Phase Navigation -->
+        <div class="phase-nav">
+            <button class="phase-btn grounding active" onclick="switchPhase(0)">
+                <svg class="phase-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                <span class="phase-name">Grounding</span>
+                <span class="phase-time">7 min</span>
+            </button>
+            <button class="phase-btn checkin" onclick="switchPhase(1)">
+                <svg class="phase-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <span class="phase-name">Check-In</span>
+                <span class="phase-time">12 min</span>
+            </button>
+            <button class="phase-btn learning" onclick="switchPhase(2)">
+                <svg class="phase-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                <span class="phase-name">Learning</span>
+                <span class="phase-time">15 min</span>
+            </button>
+            <button class="phase-btn practice" onclick="switchPhase(3)">
+                <svg class="phase-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                </svg>
+                <span class="phase-name">Practice</span>
+                <span class="phase-time">15 min</span>
+            </button>
+            <button class="phase-btn integration" onclick="switchPhase(4)">
+                <svg class="phase-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+                <span class="phase-name">Integration</span>
+                <span class="phase-time">8 min</span>
+            </button>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-container">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-controls">
+                <button class="timer-btn start" onclick="startTimer()">Start</button>
+                <button class="timer-btn pause" onclick="pauseTimer()">Pause</button>
+                <button class="timer-btn reset" onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Phase Content -->
+        <div id="phaseContent">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPhase = 0;
+        let timerInterval = null;
+        let timeRemaining = 0;
+        let isTimerRunning = false;
+        const phaseDurations = [7, 12, 15, 15, 8]; // in minutes
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPhaseContent(0);
+        });
+
+        // Phase switching
+        function switchPhase(phaseIndex) {
+            currentPhase = phaseIndex;
+            
+            // Update navigation buttons
+            const buttons = document.querySelectorAll('.phase-btn');
+            buttons.forEach((btn, index) => {
+                if (index === phaseIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update progress bar
+            const progress = ((phaseIndex + 1) / 5) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Load phase content
+            loadPhaseContent(phaseIndex);
+
+            // Reset timer for new phase
+            resetTimer();
+            timeRemaining = phaseDurations[phaseIndex] * 60;
+            updateTimerDisplay();
+        }
+
+        // Load phase content
+        function loadPhaseContent(phase) {
+            const contentDiv = document.getElementById('phaseContent');
+            
+            switch(phase) {
+                case 0:
+                    contentDiv.innerHTML = getGroundingContent();
+                    break;
+                case 1:
+                    contentDiv.innerHTML = getCheckInContent();
+                    break;
+                case 2:
+                    contentDiv.innerHTML = getLearningContent();
+                    break;
+                case 3:
+                    contentDiv.innerHTML = getPracticeContent();
+                    break;
+                case 4:
+                    contentDiv.innerHTML = getIntegrationContent();
+                    break;
+            }
+        }
+
+        // Phase content generators
+        function getGroundingContent() {
+            return `
+                <div class="content-card">
+                    <h2 class="section-title">
+                        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        Identity Mirror Exercise
+                    </h2>
+                    
+                    <div class="grounding-box">
+                        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                            This isn't about how you look - it's about tuning into all the different parts of who you are right now.
+                        </p>
+                        
+                        <div class="grounding-step">
+                            <span class="step-number">1</span>
+                            <p>Sit comfortably, eyes open or closed - your choice</p>
+                        </div>
+                        
+                        <div class="grounding-step">
+                            <span class="step-number">2</span>
+                            <p>Take 3 slow breaths to arrive here</p>
+                        </div>
+                        
+                        <div class="grounding-step">
+                            <span class="step-number">3</span>
+                            <p>Imagine a special mirror showing all your roles, interests, and parts of yourself</p>
+                        </div>
+                        
+                        <div class="grounding-step">
+                            <span class="step-number">4</span>
+                            <p>Notice without judgment: Friend, student, sibling, artist, athlete, dreamer...</p>
+                        </div>
+                        
+                        <div class="grounding-step">
+                            <span class="step-number">5</span>
+                            <p>Notice which parts feel clear, which feel uncertain</p>
+                        </div>
+                    </div>
+                    
+                    <button class="action-btn breathing" onclick="startTimer()">
+                        Begin 7-Minute Grounding
+                    </button>
+                    
+                    <div class="reflection-area">
+                        <label class="reflection-label">What parts of yourself did you notice?</label>
+                        <textarea class="reflection-input" placeholder="Take a moment to reflect on what came up..."></textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCheckInContent() {
+            return `
+                <div class="content-card">
+                    <h2 class="section-title">
+                        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Multi-Category Check-In
+                    </h2>
+                    
+                    <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">
+                        Pick whichever question speaks to you right now
+                    </p>
+                    
+                    <div class="checkin-grid">
+                        <div class="checkin-card energy" onclick="toggleCheckin(this)">
+                            <div class="checkin-header">
+                                <span>⚡</span>
+                                <span>Energy & Presence</span>
+                            </div>
+                            <div class="checkin-questions">
+                                <div class="question-item">How present do you feel right now?</div>
+                                <div class="question-item">What's your nervous system telling you today?</div>
+                                <div class="question-item">If your energy had a color, what would it be?</div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkin-card identity" onclick="toggleCheckin(this)">
+                            <div class="checkin-header">
+                                <span>🧭</span>
+                                <span>Identity Stuff</span>
+                            </div>
+                            <div class="checkin-questions">
+                                <div class="question-item">What part of yourself felt most 'you' this week?</div>
+                                <div class="question-item">Where did you feel pressure to be someone you're not?</div>
+                                <div class="question-item">What's one thing about you that has nothing to do with your ED?</div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkin-card space" onclick="toggleCheckin(this)">
+                            <div class="checkin-header">
+                                <span>🧠</span>
+                                <span>What's Taking Up Space</span>
+                            </div>
+                            <div class="checkin-questions">
+                                <div class="question-item">What thoughts are on repeat lately?</div>
+                                <div class="question-item">What are you trying to figure out about yourself?</div>
+                                <div class="question-item">Where are you stuck between who you were and who you're becoming?</div>
+                            </div>
+                        </div>
+                        
+                        <div class="checkin-card hopes" onclick="toggleCheckin(this)">
+                            <div class="checkin-header">
+                                <span>💗</span>
+                                <span>Hopes for Today</span>
+                            </div>
+                            <div class="checkin-questions">
+                                <div class="question-item">What would make this time worthwhile?</div>
+                                <div class="question-item">What part of yourself do you want to connect with?</div>
+                                <div class="question-item">What support do you need right now?</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reflection-area">
+                        <label class="reflection-label">Quick Reflection</label>
+                        <textarea class="reflection-input" placeholder="Jot down any thoughts or feelings that come up..."></textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getLearningContent() {
+            return `
+                <div class="content-card">
+                    <h2 class="section-title">
+                        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Identity Development vs. ED Identity Hijack
+                    </h2>
+                    
+                    <div class="learning-tabs">
+                        <button class="learning-tab active" onclick="switchLearningTab(0, this)">Normal Development</button>
+                        <button class="learning-tab" onclick="switchLearningTab(1, this)">ED Hijack</button>
+                        <button class="learning-tab" onclick="switchLearningTab(2, this)">Reclaiming Identity</button>
+                    </div>
+                    
+                    <div class="learning-content" id="learningContent">
+                        <div class="concept-box">
+                            <h3 class="concept-title">🧠 Your Brain is Under Construction!</h3>
+                            <ul class="concept-list">
+                                <li>Identity exploration is your developmental JOB right now</li>
+                                <li>It's normal to feel uncertain and try different roles</li>
+                                <li>Your brain is building "who am I?" pathways - this takes time</li>
+                                <li>Confusion = healthy development, not failure</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #e0f2fe; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem;">
+                            <p style="font-style: italic; color: var(--text-secondary);">
+                                "Anyone telling you to 'just know who you are' doesn't understand adolescent brain development. You're not supposed to have it figured out."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getPracticeContent() {
+            return `
+                <div class="content-card">
+                    <h2 class="section-title">
+                        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                        </svg>
+                        Identity Scenario Lab
+                    </h2>
+                    
+                    <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+                        Choose a scenario that feels relevant to your life right now
+                    </p>
+                    
+                    <div class="scenario-grid">
+                        <div class="scenario-card" onclick="selectScenario(this)">
+                            <h3 class="scenario-title">👥 Social Pressure</h3>
+                            <p class="scenario-description">Friends expect you to be the "responsible one" but you want to be more spontaneous</p>
+                        </div>
+                        
+                        <div class="scenario-card" onclick="selectScenario(this)">
+                            <h3 class="scenario-title">👨‍👩‍👧 Family Expectations</h3>
+                            <p class="scenario-description">Your family has ideas about who you should be that don't match how you feel inside</p>
+                        </div>
+                        
+                        <div class="scenario-card" onclick="selectScenario(this)">
+                            <h3 class="scenario-title">🎭 ED vs. Interests</h3>
+                            <p class="scenario-description">You miss old hobbies but ED makes them feel impossible or "wrong"</p>
+                        </div>
+                        
+                        <div class="scenario-card" onclick="selectScenario(this)">
+                            <h3 class="scenario-title">🔮 Future Self</h3>
+                            <p class="scenario-description">You have dreams but ED tells you they're unrealistic or you don't deserve them</p>
+                        </div>
+                    </div>
+                    
+                    <div class="reflection-area">
+                        <label class="reflection-label">Work through your scenario:</label>
+                        <textarea class="reflection-input" placeholder="1. What's the authentic identity piece vs. ED interference?
+2. What would healthy identity development look like here?
+3. What's one small step toward authentic exploration?
+4. How can recovery actually help this identity development?"></textarea>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getIntegrationContent() {
+            return `
+                <div class="content-card">
+                    <h2 class="section-title">
+                        <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        Identity Integration Circle
+                    </h2>
+                    
+                    <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">
+                        Complete one of these sentences to close our session
+                    </p>
+                    
+                    <div class="integration-prompts">
+                        <div class="integration-prompt">
+                            <p class="prompt-text">"One part of my authentic self I want to reconnect with is..."</p>
+                        </div>
+                        
+                        <div class="integration-prompt">
+                            <p class="prompt-text">"Something I learned about identity development today is..."</p>
+                        </div>
+                        
+                        <div class="integration-prompt">
+                            <p class="prompt-text">"A way I can separate my ED identity from my real identity this week is..."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="reflection-area">
+                        <label class="reflection-label">My Identity Commitment</label>
+                        <textarea class="reflection-input" placeholder="What's one small experiment in authentic identity exploration you're willing to try this week?"></textarea>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 1.5rem; border-radius: 1rem; margin-top: 1.5rem; text-align: center;">
+                        <p style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">
+                            💫 Remember: Everyone here is doing the brave work of figuring out who they are while recovering.
+                        </p>
+                        <p style="color: var(--text-secondary);">
+                            That takes incredible courage.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Interactive functions
+        function toggleCheckin(card) {
+            const questions = card.querySelector('.checkin-questions');
+            const allCards = document.querySelectorAll('.checkin-card');
+            
+            allCards.forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('expanded');
+                    c.querySelector('.checkin-questions').classList.remove('show');
+                }
+            });
+            
+            card.classList.toggle('expanded');
+            questions.classList.toggle('show');
+        }
+
+        function selectScenario(card) {
+            const allCards = document.querySelectorAll('.scenario-card');
+            allCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        function switchLearningTab(tabIndex, tabElement) {
+            // Update tab styling
+            document.querySelectorAll('.learning-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            tabElement.classList.add('active');
+            
+            // Update content
+            const contentDiv = document.getElementById('learningContent');
+            
+            const contents = [
+                // Normal Development
+                `<div class="concept-box">
+                    <h3 class="concept-title">🧠 Your Brain is Under Construction!</h3>
+                    <ul class="concept-list">
+                        <li>Identity exploration is your developmental JOB right now</li>
+                        <li>It's normal to feel uncertain and try different roles</li>
+                        <li>Your brain is building "who am I?" pathways - this takes time</li>
+                        <li>Confusion = healthy development, not failure</li>
+                    </ul>
+                </div>
+                <div style="background: #e0f2fe; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem;">
+                    <p style="font-style: italic; color: var(--text-secondary);">
+                        "Anyone telling you to 'just know who you are' doesn't understand adolescent brain development. You're not supposed to have it figured out."
+                    </p>
+                </div>`,
+                
+                // ED Hijack
+                `<div class="concept-box" style="border-left-color: #ef4444;">
+                    <h3 class="concept-title">⚠️ How ED Interrupts Natural Process</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                        <div style="background: #fee2e2; padding: 1rem; border-radius: 0.5rem;">
+                            <strong>ED Identity:</strong>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">"I am my eating disorder, my symptoms, my problems"</p>
+                        </div>
+                        <div style="background: #dcfce7; padding: 1rem; border-radius: 0.5rem;">
+                            <strong>Authentic Identity:</strong>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">"I am a complex person who happens to be struggling"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="concept-box" style="margin-top: 1rem;">
+                    <h3 class="concept-title">How the Hijack Works:</h3>
+                    <ul class="concept-list">
+                        <li>ED offers false certainty when uncertainty feels scary</li>
+                        <li>Creates identity around symptoms instead of values</li>
+                        <li>Makes recovery feel like "losing yourself"</li>
+                        <li>Blocks normal exploration by making everything about food/body/control</li>
+                    </ul>
+                </div>`,
+                
+                // Reclaiming Identity
+                `<div class="concept-box" style="border-left-color: #8b5cf6;">
+                    <h3 class="concept-title">🌟 The Both/And Approach</h3>
+                    <ul class="concept-list">
+                        <li>Both recovering AND discovering who you are</li>
+                        <li>Both having struggles AND having a full identity</li>
+                        <li>Both uncertain about some things AND clear about others</li>
+                    </ul>
+                </div>
+                <div class="concept-box" style="margin-top: 1rem;">
+                    <h3 class="concept-title">Practical Identity Exploration Tools:</h3>
+                    <div style="display: grid; gap: 0.75rem; margin-top: 1rem;">
+                        <div style="background: #f3f4f6; padding: 0.75rem; border-radius: 0.5rem;">
+                            <strong>Values Check-Ins:</strong> What matters when you're not thinking about ED stuff?
+                        </div>
+                        <div style="background: #f3f4f6; padding: 0.75rem; border-radius: 0.5rem;">
+                            <strong>Interest Archaeology:</strong> What did you love before, or what draws you now?
+                        </div>
+                        <div style="background: #f3f4f6; padding: 0.75rem; border-radius: 0.5rem;">
+                            <strong>Strengths Spotting:</strong> What are you naturally good at unrelated to ED?
+                        </div>
+                        <div style="background: #f3f4f6; padding: 0.75rem; border-radius: 0.5rem;">
+                            <strong>Future Self Conversations:</strong> Who do you want to become?
+                        </div>
+                    </div>
+                </div>`
+            ];
+            
+            contentDiv.innerHTML = contents[tabIndex];
+        }
+
+        // Timer functions
+        function startTimer() {
+            if (!isTimerRunning) {
+                if (timeRemaining === 0) {
+                    timeRemaining = phaseDurations[currentPhase] * 60;
+                }
+                isTimerRunning = true;
+                timerInterval = setInterval(updateTimer, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            timeRemaining = phaseDurations[currentPhase] * 60;
+            updateTimerDisplay();
+        }
+
+        function updateTimer() {
+            if (timeRemaining > 0) {
+                timeRemaining--;
+                updateTimerDisplay();
+            } else {
+                pauseTimer();
+                // Optional: play a gentle chime or notification
+                alert('Phase complete! Ready to move to the next phase?');
+            }
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Save reflection data (in real app, this would sync to a database)
+        function saveReflection() {
+            const reflections = document.querySelectorAll('.reflection-input');
+            const data = [];
+            reflections.forEach(input => {
+                if (input.value) {
+                    data.push({
+                        phase: currentPhase,
+                        content: input.value,
+                        timestamp: new Date().toISOString()
+                    });
+                }
+            });
+            
+            // In a real app, this would save to a database
+            localStorage.setItem('session_reflections', JSON.stringify(data));
+            console.log('Reflections saved:', data);
+        }
+
+        // Auto-save reflections
+        setInterval(saveReflection, 30000); // Auto-save every 30 seconds
+    </script>
+</body>
+</html>
